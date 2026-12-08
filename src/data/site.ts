@@ -22,8 +22,6 @@ export const site = {
     state: 'Rajasthan',
     country: 'India',
   },
-  // TODO: Formspree form ID, if/when you create one at https://formspree.io
-  formspreeId: '',
 } as const
 
 export function whatsappHref(message?: string) {

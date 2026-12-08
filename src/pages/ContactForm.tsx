@@ -51,9 +51,6 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
 
-  const formspreeConfigured = Boolean(site.formspreeId)
-  const emailConfigured = Boolean(site.email)
-
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }))
   }
@@ -71,22 +68,6 @@ export function ContactForm() {
     return Object.keys(next).length === 0
   }
 
-  function buildSummary() {
-    return [
-      `Name: ${form.name}`,
-      form.business && `Business: ${form.business}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone}`,
-      form.location && `Location: ${form.location}`,
-      `Service: ${form.service}`,
-      form.budget && `Budget: ${form.budget}`,
-      '',
-      form.description,
-    ]
-      .filter(Boolean)
-      .join('\n')
-  }
-
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (form.website) return // honeypot tripped — silently ignore
@@ -94,53 +75,48 @@ export function ContactForm() {
 
     setStatus('submitting')
 
-    if (formspreeConfigured) {
-      try {
-        const res = await fetch(`https://formspree.io/f/${site.formspreeId}`, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
-        })
-        if (res.ok) {
-          setStatus('success')
-          setForm(initialState)
-        } else {
-          setStatus('error')
-        }
-      } catch {
+    // GitHub Pages has no backend of its own, so submissions are relayed via
+    // FormSubmit (https://formsubmit.co) straight to site.email — no account
+    // or API key needed, just the destination address. The very first
+    // submission triggers a one-time "confirm this inbox" email from
+    // FormSubmit to that address; after that link is clicked, every
+    // submission is delivered automatically.
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: `New project inquiry: ${form.service || 'General'} — ${form.name}`,
+          _template: 'table',
+          _captcha: 'false',
+          'Full Name': form.name,
+          'Business Name': form.business || '—',
+          'Email Address': form.email,
+          'Phone Number': form.phone,
+          'City / Country': form.location || '—',
+          'Required Service': form.service,
+          'Estimated Budget': form.budget || '—',
+          'Project Description': form.description,
+        }),
+      })
+      if (res.ok) {
+        setStatus('success')
+        setForm(initialState)
+      } else {
         setStatus('error')
       }
-      return
-    }
-
-    if (!emailConfigured) {
-      // Neither Formspree nor a real email address is configured yet — refuse to
-      // construct a mailto to the placeholder domain and silently claim success.
+    } catch {
       setStatus('error')
-      return
     }
-
-    // No Formspree configured yet, but a real email is — fall back to a pre-filled
-    // email draft via mailto, which works without any backend since it's handled
-    // entirely by the browser/OS (no data leaves the browser unless the user sends it).
-    const subject = encodeURIComponent(`Project Inquiry: ${form.service} — ${form.name}`)
-    const body = encodeURIComponent(buildSummary())
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
-    setStatus('success')
-    setForm(initialState)
   }
 
   if (status === 'success') {
     return (
       <div className="glass-border flex flex-col items-center rounded-2xl bg-[var(--color-card)] p-10 text-center">
         <CheckCircle2 className="h-10 w-10 text-emerald-400" aria-hidden="true" />
-        <h3 className="mt-4 text-lg font-semibold text-white">
-          {formspreeConfigured ? 'Your inquiry has been sent.' : 'Your email draft is ready.'}
-        </h3>
+        <h3 className="mt-4 text-lg font-semibold text-white">Your inquiry has been sent.</h3>
         <p className="mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-          {formspreeConfigured
-            ? 'Thank you for reaching out — we’ll get back to you shortly.'
-            : 'We’ve opened your email app with the details filled in — just hit send from there.'}
+          Thank you for reaching out &mdash; we&rsquo;ll get back to you shortly.
         </p>
         <Button className="mt-6" onClick={() => setStatus('idle')}>
           Send another inquiry
@@ -151,18 +127,6 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="glass-border space-y-5 rounded-2xl bg-[var(--color-card)] p-6 sm:p-8">
-      {!formspreeConfigured && (
-        <p className="rounded-lg bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-300">
-          Online form submission isn&rsquo;t connected to a backend yet (GitHub Pages can&rsquo;t process forms on its
-          own). Submitting below will open a pre-filled email to {emailConfigured ? site.email : 'our team (email not yet configured)'}.
-          To accept inquiries directly on the site, create a free form at{' '}
-          <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" className="underline">
-            formspree.io
-          </a>{' '}
-          and add the form ID to <code>src/data/site.ts</code>.
-        </p>
-      )}
-
       {/* Honeypot — hidden from real visitors, left blank by them; bots often fill every field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Leave this field blank</label>
@@ -234,9 +198,7 @@ export function ContactForm() {
       {status === 'error' && (
         <p className="flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-          {formspreeConfigured || emailConfigured
-            ? 'Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or Instagram.'
-            : 'Online submission isn’t configured yet (no Formspree form or email address set). Please reach us directly via WhatsApp or Instagram for now.'}
+          Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or Instagram.
         </p>
       )}
 

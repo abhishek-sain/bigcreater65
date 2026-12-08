@@ -52,8 +52,7 @@ public/
 Search the codebase for `TODO` / `YOUR_` to find every placeholder. In particular, in `src/data/site.ts`:
 
 - `whatsappNumber` — real WhatsApp number in international format (e.g. `9198XXXXXXXX`), used by the floating WhatsApp button and the contact page.
-- `email` — real business email. Until a Formspree form is configured (see below), the contact form falls back to opening a pre-filled `mailto:` draft to this address.
-- `formspreeId` — optional. Create a free form at [formspree.io](https://formspree.io), and paste its form ID here to make the contact form submit directly (instead of falling back to `mailto:`). GitHub Pages has no backend, so this (or an equivalent third-party form service) is required for in-page submission.
+- `email` — real business email. The contact form submits directly to this address via [FormSubmit](https://formsubmit.co) (no account or API key needed — it just relays to this address). **The first submission ever sent will trigger a one-time "confirm your email" message from FormSubmit to this inbox; until that link is clicked, submissions won't be delivered.**
 - Social links beyond Instagram, if/when available.
 
 Also replace:
@@ -91,4 +90,4 @@ If you later deploy under a different repo name or a custom domain, update:
 
 - This is a client-rendered SPA (no server-side rendering or static pre-rendering of each route into its own HTML file). `react-helmet-async` updates `<title>`/meta tags/JSON-LD client-side after each route loads, which works for browsers and for crawlers that execute JavaScript (Googlebot does), but a crawler that does *not* execute JavaScript will only see `index.html`'s default meta tags. If true static pre-rendering per route becomes a priority, that's a follow-up task (e.g. a prerendering build step).
 - No Google Analytics / Search Console verification is wired in yet — see above.
-- Contact form has no live backend by design (GitHub Pages can't run one); it either posts to Formspree if configured, or opens a `mailto:` draft.
+- Contact form has no backend of its own by design (GitHub Pages can't run one); it posts directly to FormSubmit, which relays the full submission to `site.email`.
