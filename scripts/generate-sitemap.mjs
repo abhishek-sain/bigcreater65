@@ -3,6 +3,7 @@
 import { writeFileSync } from 'node:fs'
 import { services } from '../src/data/services.ts'
 import { blogPosts } from '../src/data/blog.ts'
+import { projects } from '../src/data/projects.ts'
 
 const SITE_URL = 'https://abhishek-sain.github.io/bigcreater65'
 
@@ -20,8 +21,9 @@ const staticRoutes = [
 
 const serviceRoutes = services.map((s) => ({ path: `/${s.slug}/`, priority: '0.85' }))
 const blogRoutes = blogPosts.map((p) => ({ path: `/blog/${p.slug}/`, priority: '0.6' }))
+const projectRoutes = projects.map((p) => ({ path: `/portfolio/${p.slug}/`, priority: '0.7' }))
 
-const allRoutes = [...staticRoutes, ...serviceRoutes, ...blogRoutes]
+const allRoutes = [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...projectRoutes]
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

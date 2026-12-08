@@ -1,15 +1,25 @@
+import { useMemo, useState } from 'react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd } from '../seo/Seo'
-import { Container, SectionHeading, Badge } from '../components/ui'
-import { portfolio } from '../data/content'
+import { Container, SectionHeading } from '../components/ui'
+import { ProjectCard } from '../components/ProjectCard'
+import { projects, projectCategories, type ProjectCategory } from '../data/projects'
 import { FinalCta } from '../sections/FinalCta'
 
 export default function Portfolio() {
+  const [filter, setFilter] = useState<'All Projects' | ProjectCategory>('All Projects')
+
+  const filtered = useMemo(
+    () => (filter === 'All Projects' ? projects : projects.filter((p) => p.category === filter)),
+    [filter],
+  )
+
   return (
     <>
       <Seo
         title="Portfolio"
-        description="A look at BIGCREATER65's project approach across software development, web applications, and digital products."
+        description="Explore interactive demonstrations of the digital experiences and business solutions BIGCREATER65 can build for your company — live, working concept projects."
         path="/portfolio/"
+        image={projects[0].image}
         jsonLd={[organizationJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio/' }])]}
       />
 
@@ -17,22 +27,29 @@ export default function Portfolio() {
         <Container>
           <SectionHeading
             eyebrow="Our Work"
-            title="Turning ideas into digital solutions."
-            description="The projects below are clearly-labeled demonstration concepts illustrating the kind of work we do. They will be replaced with real client case studies as projects launch and are approved for sharing."
+            title="Our Work. Your Next Possibility."
+            description="Explore interactive demonstrations of the digital experiences and business solutions we can build for your company. Each project below is a clearly-labeled concept demo, live and fully interactive — not a static mockup."
           />
+
+          <div className="mb-10 flex flex-wrap gap-2">
+            {projectCategories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setFilter(c)}
+                aria-pressed={filter === c}
+                className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                  filter === c ? 'border-cyan-400 bg-cyan-400/10 text-cyan-300' : 'glass-border text-white/70 hover:text-white'
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {portfolio.map((p) => (
-              <div key={p.title} className="glass-border overflow-hidden rounded-2xl bg-[var(--color-card)]">
-                <div className="flex h-36 items-center justify-center bg-gradient-to-br from-blue-500/15 to-cyan-400/15 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-                  {p.industry}
-                </div>
-                <div className="p-6">
-                  <div className="mb-2">{p.isDemo && <Badge>Demonstration Concept</Badge>}</div>
-                  <h2 className="text-base font-semibold text-white">{p.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{p.description}</p>
-                  <p className="mt-3 text-xs text-[var(--color-muted)]">{p.technology}</p>
-                </div>
-              </div>
+            {filtered.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
         </Container>

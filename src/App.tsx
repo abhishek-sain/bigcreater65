@@ -7,6 +7,7 @@ const About = lazy(() => import('./pages/About'))
 const ServicesHub = lazy(() => import('./pages/ServicesHub'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
@@ -41,6 +42,7 @@ function App() {
           <Route path="/about/" element={<About />} />
           <Route path="/services/" element={<ServicesHub />} />
           <Route path="/portfolio/" element={<Portfolio />} />
+          <Route path="/portfolio/:slug/" element={<ProjectDetail />} />
           <Route path="/contact/" element={<Contact />} />
           <Route path="/privacy-policy/" element={<Privacy />} />
           <Route path="/terms-and-conditions/" element={<Terms />} />

@@ -71,52 +71,7 @@ export const homeFaqs = [
   { q: 'How can I discuss my project?', a: 'You can reach out through our contact form, WhatsApp, or email — whichever is easiest for you — and we’ll schedule a conversation about your goals.' },
 ]
 
-// Clearly-labeled demonstration concepts, to be replaced with real client work once available.
-export const portfolio = [
-  {
-    title: 'Modern E-commerce Website',
-    industry: 'Retail & E-commerce',
-    technology: 'React, Tailwind CSS',
-    description: 'A demonstration concept for a fast, mobile-first online store with product browsing, cart, and checkout flows.',
-    isDemo: true,
-  },
-  {
-    title: 'Restaurant Website',
-    industry: 'Restaurants & Hospitality',
-    technology: 'React, Tailwind CSS',
-    description: 'A demonstration concept for a restaurant website with an online menu, table inquiries, and location details.',
-    isDemo: true,
-  },
-  {
-    title: 'Real Estate Website',
-    industry: 'Real Estate',
-    technology: 'React, Headless CMS',
-    description: 'A demonstration concept for a property listings website with search, filters, and inquiry workflows.',
-    isDemo: true,
-  },
-  {
-    title: 'Business Management Dashboard',
-    industry: 'Manufacturing & Enterprises',
-    technology: 'React, TypeScript',
-    description: 'A demonstration concept for an internal dashboard to manage operations, records, and reporting in one place.',
-    isDemo: true,
-  },
-  {
-    title: 'SaaS Admin Dashboard',
-    industry: 'Startups & Entrepreneurs',
-    technology: 'React, TypeScript',
-    description: 'A demonstration concept for a SaaS product’s admin dashboard — users, billing status, and usage at a glance.',
-    isDemo: true,
-  },
-  {
-    title: 'Educational Website',
-    industry: 'Education & Coaching',
-    technology: 'React, Tailwind CSS',
-    description: 'A demonstration concept for an educational institution’s website with course listings and enrollment inquiries.',
-    isDemo: true,
-  },
-]
-
+// Real portfolio project data now lives in src/data/projects.ts.
 export const jaipurServices = [
   { title: 'Website Development in Jaipur', href: '/website-development/' },
   { title: 'Software Development in Jaipur', href: '/custom-software-development/' },

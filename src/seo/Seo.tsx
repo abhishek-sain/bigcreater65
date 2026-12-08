@@ -9,11 +9,13 @@ type SeoProps = {
   path: string // e.g. "/" or "/services/"
   jsonLd?: JsonLd | JsonLd[]
   noIndex?: boolean
+  image?: string // path relative to site root, e.g. "images/projects/foo.webp"
 }
 
-export function Seo({ title, description, path, jsonLd, noIndex }: SeoProps) {
+export function Seo({ title, description, path, jsonLd, noIndex, image }: SeoProps) {
   const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`
   const canonical = `${site.url}${path}`
+  const ogImage = image ? `${site.url}/${image}` : undefined
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
   return (
@@ -28,10 +30,12 @@ export function Seo({ title, description, path, jsonLd, noIndex }: SeoProps) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:site_name" content={site.name} />
+      {ogImage && <meta property="og:image" content={ogImage} />}
 
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
+      {ogImage && <meta name="twitter:image" content={ogImage} />}
 
       {ldArray.map((ld, i) => (
         <script key={i} type="application/ld+json">
