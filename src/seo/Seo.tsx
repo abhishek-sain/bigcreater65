@@ -52,6 +52,7 @@ export function organizationJsonLd() {
     '@type': 'ProfessionalService',
     name: site.name,
     url: site.url,
+    logo: `${site.url}/logo-512.png`,
     description: site.description,
     areaServed: ['Jaipur', 'Rajasthan', 'India'],
     address: {

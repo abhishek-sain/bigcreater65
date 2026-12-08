@@ -2,6 +2,7 @@ import { Mail, Phone, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/ui'
 import { InstagramIcon } from '../components/InstagramIcon'
+import { Logo } from '../components/Logo'
 import { site, footerLinks, whatsappHref } from '../data/site'
 import { services } from '../data/services'
 
@@ -13,7 +14,8 @@ export function Footer() {
       <Container>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2">
-            <p className="text-lg font-bold text-white">
+            <p className="flex items-center gap-2.5 text-lg font-bold text-white">
+              <Logo />
               BIG<span className="text-gradient">CREATER65</span>
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--color-muted)]">{site.description}</p>

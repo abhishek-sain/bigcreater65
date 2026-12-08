@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { nav } from '../data/site'
 import { Button, Container } from '../components/ui'
+import { Logo } from '../components/Logo'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -29,7 +30,8 @@ export function Header() {
       }`}
     >
       <Container className="flex h-18 items-center justify-between py-4">
-        <NavLink to="/" className="text-lg font-bold tracking-tight text-white" onClick={() => setMobileOpen(false)}>
+        <NavLink to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white" onClick={() => setMobileOpen(false)}>
+          <Logo />
           BIG<span className="text-gradient">CREATER65</span>
         </NavLink>
 
