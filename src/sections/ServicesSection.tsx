@@ -1,0 +1,40 @@
+import { Container, SectionHeading } from '../components/ui'
+import { ServiceCard } from '../components/ServiceCard'
+import { softwareServices, marketingServices } from '../data/services'
+import { useScrollReveal } from '../animations/useScrollReveal'
+
+export function ServicesSection() {
+  const ref = useScrollReveal<HTMLDivElement>()
+
+  return (
+    <section id="services" className="bg-[var(--color-bg)] py-20 sm:py-28">
+      <Container>
+        <SectionHeading
+          eyebrow="What We Do"
+          title="Technology and digital solutions built around your business."
+          description="Two disciplines, one goal: giving your business the software and visibility it needs to grow."
+        />
+
+        <div ref={ref}>
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+            Software Development
+          </h3>
+          <div className="mb-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {softwareServices.map((s) => (
+              <ServiceCard key={s.slug} service={s} />
+            ))}
+          </div>
+
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+            Digital Marketing
+          </h3>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {marketingServices.map((s) => (
+              <ServiceCard key={s.slug} service={s} />
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}

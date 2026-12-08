@@ -1,0 +1,82 @@
+import { Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Container } from '../components/ui'
+import { InstagramIcon } from '../components/InstagramIcon'
+import { site, footerLinks } from '../data/site'
+import { services } from '../data/services'
+
+export function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer className="border-t border-white/10 bg-[var(--color-bg-secondary)] pt-16 pb-8">
+      <Container>
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <div className="col-span-2">
+            <p className="text-lg font-bold text-white">
+              BIG<span className="text-gradient">CREATER65</span>
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--color-muted)]">{site.description}</p>
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="BIGCREATER65 on Instagram"
+                className="glass-border flex h-10 w-10 items-center justify-center rounded-full text-white/80 hover:text-cyan-300"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                aria-label="Email BIGCREATER65"
+                className="glass-border flex h-10 w-10 items-center justify-center rounded-full text-white/80 hover:text-cyan-300"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Company</p>
+            <ul className="mt-4 space-y-3">
+              {footerLinks.company.map((l) => (
+                <li key={l.href}>
+                  <Link to={l.href} className="text-sm text-[var(--color-muted)] hover:text-cyan-300">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Services</p>
+            <ul className="mt-4 space-y-3">
+              {services.slice(0, 6).map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/${s.slug}/`} className="text-sm text-[var(--color-muted)] hover:text-cyan-300">
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs text-[var(--color-muted)]">
+            &copy; {year} BIGCREATER65. Based in Jaipur, India &mdash; serving clients across India and internationally.
+          </p>
+          <div className="flex gap-6">
+            {footerLinks.legal.map((l) => (
+              <Link key={l.href} to={l.href} className="text-xs text-[var(--color-muted)] hover:text-cyan-300">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </footer>
+  )
+}
