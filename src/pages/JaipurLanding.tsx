@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Seo, organizationJsonLd, breadcrumbJsonLd, faqJsonLd } from '../seo/Seo'
 import { Container, SectionHeading, Button } from '../components/ui'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqSection } from '../sections/FaqSection'
 import { FinalCta } from '../sections/FinalCta'
 
@@ -26,8 +27,8 @@ export default function JaipurLanding() {
   return (
     <>
       <Seo
-        title="Website Development Company in Jaipur"
-        description="BIGCREATER65 is a website development and software company in Jaipur, Rajasthan, helping local businesses build modern websites, custom software, and digital marketing strategies."
+        title="Website Development &amp; Digital Marketing Company in Jaipur"
+        description="BIGCREATER65 is a website development and digital marketing company in Jaipur, Rajasthan, helping local businesses build modern websites, custom software, and digital marketing strategies."
         path="/website-development-company-jaipur/"
         jsonLd={[
           organizationJsonLd(),
@@ -38,9 +39,10 @@ export default function JaipurLanding() {
 
       <section className="bg-[var(--color-bg)] py-20 sm:py-28">
         <Container className="max-w-3xl">
+          <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Jaipur', path: '/website-development-company-jaipur/' }]} />
           <SectionHeading
             eyebrow="Jaipur, Rajasthan"
-            title="Website Development Company in Jaipur"
+            title="Website Development & Digital Marketing Company in Jaipur"
             description="A software development and digital marketing partner based right here in Jaipur — helping local businesses build modern websites, custom software, and a stronger online presence, while also serving clients across Rajasthan, India, and internationally."
           />
           <Button to="/contact/" variant="primary">

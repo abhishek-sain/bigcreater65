@@ -3,6 +3,7 @@ import { CheckCircle2 } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '../seo/Seo'
 import { Container, SectionHeading, Button, Badge } from '../components/ui'
 import { ServiceCard } from '../components/ServiceCard'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { getServiceBySlug, services } from '../data/services'
 import { FaqSection } from '../sections/FaqSection'
 import { FinalCta } from '../sections/FinalCta'
@@ -36,6 +37,13 @@ export default function ServiceDetail() {
 
       <section className="bg-[var(--color-bg)] py-20 sm:pt-28 sm:pb-20">
         <Container className="max-w-3xl">
+          <Breadcrumbs
+            items={[
+              { name: 'Home', path: '/' },
+              { name: 'Services', path: '/services/' },
+              { name: service.title, path: `/${service.slug}/` },
+            ]}
+          />
           <Badge>{service.category}</Badge>
           <h1 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">{service.heroHeadline}</h1>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--color-muted)]">

@@ -2,9 +2,11 @@ import { Seo, organizationJsonLd, websiteJsonLd, faqJsonLd } from '../seo/Seo'
 import { Hero } from '../sections/Hero'
 import { ValueProp } from '../sections/ValueProp'
 import { ServicesSection } from '../sections/ServicesSection'
+import { IndustriesSection } from '../sections/IndustriesSection'
 import { WhyChooseUs } from '../sections/WhyChooseUs'
 import { Process } from '../sections/Process'
 import { PortfolioPreview } from '../sections/PortfolioPreview'
+import { QuickCtaStrip } from '../sections/QuickCtaStrip'
 import { JaipurSection } from '../sections/JaipurSection'
 import { FaqSection } from '../sections/FaqSection'
 import { FinalCta } from '../sections/FinalCta'
@@ -22,6 +24,8 @@ export default function Home() {
       <Hero />
       <ValueProp />
       <ServicesSection />
+      <QuickCtaStrip />
+      <IndustriesSection />
       <WhyChooseUs />
       <Process />
       <PortfolioPreview />

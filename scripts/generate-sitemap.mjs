@@ -2,6 +2,7 @@
 // Run as part of `npm run build` (see package.json). Keep this list in sync with src/App.tsx routes.
 import { writeFileSync } from 'node:fs'
 import { services } from '../src/data/services.ts'
+import { blogPosts } from '../src/data/blog.ts'
 
 const SITE_URL = 'https://abhishek-sain.github.io/bigcreater65'
 
@@ -12,13 +13,15 @@ const staticRoutes = [
   { path: '/portfolio/', priority: '0.7' },
   { path: '/contact/', priority: '0.8' },
   { path: '/website-development-company-jaipur/', priority: '0.9' },
+  { path: '/blog/', priority: '0.7' },
   { path: '/privacy-policy/', priority: '0.3' },
   { path: '/terms-and-conditions/', priority: '0.3' },
 ]
 
 const serviceRoutes = services.map((s) => ({ path: `/${s.slug}/`, priority: '0.85' }))
+const blogRoutes = blogPosts.map((p) => ({ path: `/blog/${p.slug}/`, priority: '0.6' }))
 
-const allRoutes = [...staticRoutes, ...serviceRoutes]
+const allRoutes = [...staticRoutes, ...serviceRoutes, ...blogRoutes]
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,3 +1,47 @@
+// Presented as solutions we can build for these industries, not as completed client projects.
+export const industries = [
+  {
+    icon: 'ShoppingBag',
+    title: 'Retail & E-commerce',
+    description: 'Business websites, e-commerce platforms, inventory-aware systems, and marketing to drive consistent store traffic.',
+  },
+  {
+    icon: 'UtensilsCrossed',
+    title: 'Restaurants & Hospitality',
+    description: 'Restaurant websites, online menus, ordering solutions, and social media marketing to keep tables and orders coming in.',
+  },
+  {
+    icon: 'Building2',
+    title: 'Real Estate',
+    description: 'Property websites, listing platforms, lead generation funnels, and CRM solutions to manage buyer and tenant inquiries.',
+  },
+  {
+    icon: 'GraduationCap',
+    title: 'Education & Coaching',
+    description: 'Educational websites, student management systems, online portals, and digital marketing to reach prospective students.',
+  },
+  {
+    icon: 'HeartPulse',
+    title: 'Healthcare & Clinics',
+    description: 'Clinic websites, appointment-request interfaces, and patient inquiry systems designed around privacy and clarity.',
+  },
+  {
+    icon: 'Rocket',
+    title: 'Startups & Entrepreneurs',
+    description: 'MVP development, SaaS applications, business websites, and growth marketing to help a new idea find its first customers.',
+  },
+  {
+    icon: 'Briefcase',
+    title: 'Professional Services',
+    description: 'Credibility-focused websites, booking and inquiry systems, and content marketing for consultants, agencies, and firms.',
+  },
+  {
+    icon: 'Factory',
+    title: 'Manufacturing & Enterprises',
+    description: 'Internal dashboards, inventory and process automation, and B2B-focused websites built for operational complexity.',
+  },
+]
+
 export const processSteps = [
   { number: '01', title: 'Discovery', description: 'Understanding your business, goals, and the problem we’re actually solving.' },
   { number: '02', title: 'Strategy', description: 'Defining the right technical and creative approach before building anything.' },
@@ -27,48 +71,48 @@ export const homeFaqs = [
   { q: 'How can I discuss my project?', a: 'You can reach out through our contact form, WhatsApp, or email — whichever is easiest for you — and we’ll schedule a conversation about your goals.' },
 ]
 
-// Clearly-labeled demonstration projects, to be replaced with real client work once available.
+// Clearly-labeled demonstration concepts, to be replaced with real client work once available.
 export const portfolio = [
   {
-    title: 'Retail Business Website Concept',
-    industry: 'Retail',
+    title: 'Modern E-commerce Website',
+    industry: 'Retail & E-commerce',
     technology: 'React, Tailwind CSS',
-    description: 'A demonstration concept for a modern, conversion-focused retail business website with a fast, mobile-first layout.',
+    description: 'A demonstration concept for a fast, mobile-first online store with product browsing, cart, and checkout flows.',
     isDemo: true,
   },
   {
-    title: 'Restaurant Booking App Concept',
-    industry: 'Hospitality',
-    technology: 'React Native, Node.js',
-    description: 'A demonstration concept for a restaurant table-booking and ordering mobile app experience.',
+    title: 'Restaurant Website',
+    industry: 'Restaurants & Hospitality',
+    technology: 'React, Tailwind CSS',
+    description: 'A demonstration concept for a restaurant website with an online menu, table inquiries, and location details.',
     isDemo: true,
   },
   {
-    title: 'Clinic Management Dashboard Concept',
-    industry: 'Healthcare',
-    technology: 'React, TypeScript',
-    description: 'A demonstration concept for an internal dashboard to manage patient scheduling and records.',
-    isDemo: true,
-  },
-  {
-    title: 'Real Estate Listings Platform Concept',
+    title: 'Real Estate Website',
     industry: 'Real Estate',
     technology: 'React, Headless CMS',
-    description: 'A demonstration concept for a property listings website with search and inquiry workflows.',
+    description: 'A demonstration concept for a property listings website with search, filters, and inquiry workflows.',
     isDemo: true,
   },
   {
-    title: 'Coaching Institute CRM Concept',
-    industry: 'Education',
-    technology: 'Custom Software',
-    description: 'A demonstration concept for a CRM to manage student leads, enrollments, and follow-ups.',
+    title: 'Business Management Dashboard',
+    industry: 'Manufacturing & Enterprises',
+    technology: 'React, TypeScript',
+    description: 'A demonstration concept for an internal dashboard to manage operations, records, and reporting in one place.',
     isDemo: true,
   },
   {
-    title: 'Boutique Hotel Brand & Site Concept',
-    industry: 'Hospitality',
-    technology: 'UI/UX Design, React',
-    description: 'A demonstration concept pairing a brand refresh with a modern booking-focused website.',
+    title: 'SaaS Admin Dashboard',
+    industry: 'Startups & Entrepreneurs',
+    technology: 'React, TypeScript',
+    description: 'A demonstration concept for a SaaS product’s admin dashboard — users, billing status, and usage at a glance.',
+    isDemo: true,
+  },
+  {
+    title: 'Educational Website',
+    industry: 'Education & Coaching',
+    technology: 'React, Tailwind CSS',
+    description: 'A demonstration concept for an educational institution’s website with course listings and enrollment inquiries.',
     isDemo: true,
   },
 ]

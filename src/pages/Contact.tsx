@@ -1,14 +1,11 @@
-import { Mail, MessageCircle, MapPin } from 'lucide-react'
+import { Mail, MessageCircle, Phone, MapPin } from 'lucide-react'
 import { Seo, organizationJsonLd, breadcrumbJsonLd } from '../seo/Seo'
 import { Container, SectionHeading } from '../components/ui'
 import { ContactForm } from './ContactForm'
 import { InstagramIcon } from '../components/InstagramIcon'
-import { site } from '../data/site'
+import { site, whatsappHref } from '../data/site'
 
 export default function Contact() {
-  const whatsappConfigured = site.whatsappNumber !== 'YOUR_WHATSAPP_NUMBER'
-  const emailConfigured = site.email !== 'YOUR_EMAIL@bigcreater65.com'
-
   return (
     <>
       <Seo
@@ -22,25 +19,16 @@ export default function Contact() {
         <Container>
           <SectionHeading
             eyebrow="Get In Touch"
-            title="Let's talk about your project."
-            description="Tell us a bit about your business and what you're trying to build — we'll follow up to schedule a conversation."
+            title="Let's discuss your next project."
+            description="Tell us about your business goals and requirements — let's explore how the right software and digital marketing solutions can help your business grow."
           />
 
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
             <div className="space-y-4">
-              <ContactInfoCard
-                icon={MessageCircle}
-                label="WhatsApp"
-                value={whatsappConfigured ? site.whatsappNumber : 'Coming soon'}
-                href={whatsappConfigured ? `https://wa.me/${site.whatsappNumber}` : undefined}
-              />
-              <ContactInfoCard
-                icon={Mail}
-                label="Email"
-                value={emailConfigured ? site.email : 'Coming soon'}
-                href={emailConfigured ? `mailto:${site.email}` : undefined}
-              />
-              <ContactInfoCard icon={InstagramIcon} label="Instagram" value="@bigcreater65" href={site.social.instagram} />
+              <ContactInfoCard icon={Phone} label="Phone" value={site.phone} href={site.phoneHref} />
+              <ContactInfoCard icon={MessageCircle} label="WhatsApp" value={site.phone} href={whatsappHref()} />
+              <ContactInfoCard icon={Mail} label="Email" value={site.email} href={`mailto:${site.email}`} />
+              <ContactInfoCard icon={InstagramIcon} label="Instagram" value={site.instagramHandle} href={site.social.instagram} />
               <ContactInfoCard icon={MapPin} label="Location" value={`${site.location.city}, ${site.location.state}, ${site.location.country}`} />
             </div>
 

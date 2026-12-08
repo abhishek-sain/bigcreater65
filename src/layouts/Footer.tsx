@@ -1,8 +1,8 @@
-import { Mail } from 'lucide-react'
+import { Mail, Phone, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/ui'
 import { InstagramIcon } from '../components/InstagramIcon'
-import { site, footerLinks } from '../data/site'
+import { site, footerLinks, whatsappHref } from '../data/site'
 import { services } from '../data/services'
 
 export function Footer() {
@@ -17,7 +17,30 @@ export function Footer() {
               BIG<span className="text-gradient">CREATER65</span>
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--color-muted)]">{site.description}</p>
+
+            <ul className="mt-5 space-y-2.5">
+              <li>
+                <a href={site.phoneHref} className="flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-cyan-300">
+                  <Phone className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {site.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-cyan-300">
+                  <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {site.email}
+                </a>
+              </li>
+            </ul>
+
             <div className="mt-5 flex items-center gap-3">
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with BIGCREATER65 on WhatsApp"
+                className="glass-border flex h-10 w-10 items-center justify-center rounded-full text-white/80 hover:text-cyan-300"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </a>
               <a
                 href={site.social.instagram}
                 target="_blank"
@@ -25,14 +48,7 @@ export function Footer() {
                 aria-label="BIGCREATER65 on Instagram"
                 className="glass-border flex h-10 w-10 items-center justify-center rounded-full text-white/80 hover:text-cyan-300"
               >
-                <InstagramIcon className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                aria-label="Email BIGCREATER65"
-                className="glass-border flex h-10 w-10 items-center justify-center rounded-full text-white/80 hover:text-cyan-300"
-              >
-                <Mail className="h-4 w-4" />
+                <InstagramIcon className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>

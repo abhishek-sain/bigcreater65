@@ -22,11 +22,14 @@ export function Hero() {
         >
           <Eyebrow>Digital Innovation | Software | Growth</Eyebrow>
           <h1 className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-            We build digital experiences that move businesses forward.
+            BUILD. <span className="text-gradient">INNOVATE.</span> GROW.
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-[var(--color-muted)]">
+          <p className="mt-5 max-w-xl text-lg font-medium text-white/90 sm:text-xl">
+            Software Development &amp; Digital Marketing Solutions for Businesses Ready to Grow.
+          </p>
+          <p className="mt-4 max-w-xl text-base text-[var(--color-muted)]">
             From custom software and modern websites to strategic digital marketing, we help
-            businesses transform ideas into powerful digital solutions.
+            businesses transform their ideas into powerful digital solutions.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">

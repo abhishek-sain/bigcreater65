@@ -11,6 +11,8 @@ const Contact = lazy(() => import('./pages/Contact'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
 const JaipurLanding = lazy(() => import('./pages/JaipurLanding'))
+const BlogIndex = lazy(() => import('./pages/BlogIndex'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollToTop() {
@@ -43,6 +45,8 @@ function App() {
           <Route path="/privacy-policy/" element={<Privacy />} />
           <Route path="/terms-and-conditions/" element={<Terms />} />
           <Route path="/website-development-company-jaipur/" element={<JaipurLanding />} />
+          <Route path="/blog/" element={<BlogIndex />} />
+          <Route path="/blog/:slug/" element={<BlogPost />} />
           <Route path="/:slug/" element={<ServiceDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

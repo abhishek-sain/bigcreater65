@@ -52,7 +52,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
 
   const formspreeConfigured = Boolean(site.formspreeId)
-  const emailConfigured = site.email !== 'YOUR_EMAIL@bigcreater65.com'
+  const emailConfigured = Boolean(site.email)
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }))

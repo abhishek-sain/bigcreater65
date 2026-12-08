@@ -10,6 +10,14 @@ import {
   TrendingUp,
   Share2,
   ThumbsUp,
+  ShoppingBag,
+  UtensilsCrossed,
+  Building2,
+  GraduationCap,
+  HeartPulse,
+  Rocket,
+  Briefcase,
+  Factory,
   type LucideIcon,
 } from 'lucide-react'
 import { InstagramIcon } from './InstagramIcon'
@@ -29,4 +37,12 @@ export const iconMap: Record<string, IconComponent> = {
   Share2,
   Instagram: InstagramIcon,
   ThumbsUp,
+  ShoppingBag,
+  UtensilsCrossed,
+  Building2,
+  GraduationCap,
+  HeartPulse,
+  Rocket,
+  Briefcase,
+  Factory,
 }

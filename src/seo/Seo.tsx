@@ -56,6 +56,8 @@ export function organizationJsonLd() {
       addressRegion: site.location.state,
       addressCountry: site.location.country,
     },
+    telephone: site.phone,
+    email: site.email,
     sameAs: [site.social.instagram],
   }
 }
@@ -103,5 +105,18 @@ export function serviceJsonLd(service: { title: string; metaDescription: string;
     provider: { '@type': 'ProfessionalService', name: site.name, url: site.url },
     areaServed: ['Jaipur', 'Rajasthan', 'India'],
     url: `${site.url}/${service.slug}/`,
+  }
+}
+
+export function articleJsonLd(post: { title: string; metaDescription: string; date: string; author: string; slug: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.metaDescription,
+    datePublished: post.date,
+    author: { '@type': 'Organization', name: post.author },
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+    mainEntityOfPage: `${site.url}/blog/${post.slug}/`,
   }
 }

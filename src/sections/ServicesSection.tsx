@@ -19,11 +19,15 @@ export function ServicesSection() {
           <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
             Software Development
           </h3>
-          <div className="mb-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {softwareServices.map((s) => (
               <ServiceCard key={s.slug} service={s} />
             ))}
           </div>
+          <p className="mb-14 mt-5 text-sm text-[var(--color-muted)]">
+            Also included across these projects: API integrations, admin dashboards, and database management —
+            handled as part of the relevant service above rather than as standalone offerings.
+          </p>
 
           <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
             Digital Marketing
