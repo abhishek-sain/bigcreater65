@@ -113,8 +113,16 @@ export function ContactForm() {
       return
     }
 
-    // No Formspree configured yet — fall back to a pre-filled email draft via mailto,
-    // which works without any backend since it's handled entirely by the browser/OS.
+    if (!emailConfigured) {
+      // Neither Formspree nor a real email address is configured yet — refuse to
+      // construct a mailto to the placeholder domain and silently claim success.
+      setStatus('error')
+      return
+    }
+
+    // No Formspree configured yet, but a real email is — fall back to a pre-filled
+    // email draft via mailto, which works without any backend since it's handled
+    // entirely by the browser/OS (no data leaves the browser unless the user sends it).
     const subject = encodeURIComponent(`Project Inquiry: ${form.service} — ${form.name}`)
     const body = encodeURIComponent(buildSummary())
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
@@ -226,7 +234,9 @@ export function ContactForm() {
       {status === 'error' && (
         <p className="flex items-center gap-2 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-          Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or email.
+          {formspreeConfigured || emailConfigured
+            ? 'Something went wrong sending your inquiry. Please try again, or reach us directly via WhatsApp or Instagram.'
+            : 'Online submission isn’t configured yet (no Formspree form or email address set). Please reach us directly via WhatsApp or Instagram for now.'}
         </p>
       )}
 
