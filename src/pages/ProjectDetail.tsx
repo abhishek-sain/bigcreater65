@@ -5,6 +5,7 @@ import { Container, SectionHeading, Button, Badge } from '../components/ui'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { getProjectBySlug } from '../data/projects'
 import { FinalCta } from '../sections/FinalCta'
+import { assetUrl } from '../utils/assetUrl'
 import NotFound from './NotFound'
 
 export default function ProjectDetail() {
@@ -59,7 +60,7 @@ export default function ProjectDetail() {
       <section className="bg-[var(--color-bg)] pb-16">
         <Container className="max-w-3xl space-y-6">
           <img
-            src={project.image}
+            src={assetUrl(project.image)}
             alt={`${project.name} — desktop preview`}
             width={960}
             height={600}
@@ -68,7 +69,7 @@ export default function ProjectDetail() {
           />
           <div className="flex justify-center">
             <img
-              src={project.mobileImage}
+              src={assetUrl(project.mobileImage)}
               alt={`${project.name} — mobile preview`}
               width={240}
               loading="lazy"

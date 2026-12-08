@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import type { Project } from '../data/projects'
 import { Badge } from './ui'
+import { assetUrl } from '../utils/assetUrl'
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="glass-border overflow-hidden rounded-2xl bg-[var(--color-card)] transition-transform duration-300 hover:-translate-y-1">
       <Link to={`/portfolio/${project.slug}/`} className="block">
         <img
-          src={project.image}
+          src={assetUrl(project.image)}
           alt={`${project.brand} — ${project.shortDescription}`}
           width={960}
           height={600}
